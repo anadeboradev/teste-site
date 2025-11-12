@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Login - Doceria Doce Encanto{% endblock %}
+{% block content %}
+<div class="login-container">
+    <div class="card">
+        <h2 class="card-title">🍰 Login</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label>👤 Usuário:</label>
+                <input type="text" name="usuario" required>
+            </div>
+            <div class="form-group">
+                <label>🔒 Senha:</label>
+                <input type="password" name="senha" required>
+            </div>
+            <div style="text-align: center;">
+                <button type="submit" class="btn btn-primary">Entrar 🚀</button>
+            </div>
+        </form>
+        <div style="margin-top: 20px; text-align: center; color: #666;">
+            <p><strong>Usuários de teste:</strong></p>
+            <p>Admin: admin / admin123</p>
+            <p>Usuário: user / user123</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

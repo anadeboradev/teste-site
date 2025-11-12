@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Administração - Doceria Doce Encanto{% endblock %}
+{% block content %}
+<div class="card">
+    <h1 class="card-title">👑 Painel Administrativo</h1>
+    <p style="text-align: center; color: #666;">Gerencie os doces da sua loja</p>
+</div>
+
+<div class="card">
+    <h2 class="card-title">➕ Adicionar Novo Doce</h2>
+    <form method="POST" action="{{ url_for('admin_criar') }}">
+        <div class="form-group">
+            <label>🍬 Nome do Doce:</label>
+            <input type="text" name="nome" required>
+        </div>
+        <div class="form-group">
+            <label>💰 Preço (R$):</label>
+            <input type="number" step="0.01" name="preco" required>
+        </div>
+        <div class="form-group">
+            <label>📝 Descrição:</label>
+            <textarea name="descricao" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+            <label>😊 Emoji:</label>
+            <input type="text" name="emoji" value="🍬" required maxlength="2">
+        </div>
+        <div style="text-align: center;">
+            <button type="submit" class="btn btn-success">Adicionar Doce 🎉</button>
+        </div>
+    </form>
+</div>
+
+{% if doces %}
+<div class="card">
+    <h2 class="card-title">📋 Lista de Doces</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Emoji</th>
+                <th>Nome</th>
+                <th>Preço</th>
+                <th>Descrição</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doce in doces %}
+            <tr>
+                <td style="font-size: 30px;">{{ doce.emoji }}</td>
+                <td>{{ doce.nome }}</td>
+                <td>R$ {{ "%.2f"|format(doce.preco) }}</td>
+                <td>{{ doce.descricao }}</td>
+                <td class="doce-actions">
+                    <a href="{{ url_for('admin_editar', id=doce.id) }}" class="btn btn-warning">Editar ✏️</a>
+                    <form method="POST" action="{{ url_for('admin_deletar', id=doce.id) }}" style="display: inline;">
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja deletar?')">Deletar 🗑️</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h1 class="card-title">🍭 Bem-vindo à Doceria Doce Encanto! 🍰</h1>
+    <p style="text-align: center; color: #666; font-size: 18px;">
+        Conheça nossos doces deliciosos feitos com muito carinho! 💖
+    </p>
+</div>
+
+{% if doces %}
+<div class="doce-grid">
+    {% for doce in doces %}
+    <div class="doce-card">
+        <div class="doce-emoji">{{ doce.emoji }}</div>
+        <div class="doce-name">{{ doce.nome }}</div>
+        <div class="doce-price">R$ {{ "%.2f"|format(doce.preco) }}</div>
+        <div class="doce-desc">{{ doce.descricao }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card" style="text-align: center;">
+    <p style="color: #666; font-size: 18px;">😢 Ainda não temos doces cadastrados!</p>
+    {% if session.role == 'admin' %}
+    <p style="margin-top: 10px;"><a href="{{ url_for('admin') }}" class="btn btn-primary">Cadastrar Doces</a></p>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
